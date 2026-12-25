@@ -1,8 +1,91 @@
 # QuranTrack
 
-Keep a journal of Quran recitation sessions, assign memorisation and revision portions, and review recurring mistakes. An account can listen in one session and recite in another.
+QuranTrack is a self-hosted web app for teaching and practising Quran recitation. Choose a passage, follow along on the Mushaf page and mark the exact word, letter or vowel that needs another try. At the next lesson, open the reciter’s report to see which mistakes came up more than once.
 
-## Run privately on a laptop
+[Run locally](#run-locally) · [Teach your first session](#teach-your-first-session) · [Release notes](#release-notes)
+
+![A completed Al-Mulk lesson with a saved note and a marked word](docs/images/classroom.png)
+
+## What you can do
+
+| During a lesson | In QuranTrack |
+| --- | --- |
+| Plan what to hear | Combine **Hifz** for new memorization, **Sabqi** for recent work and **Manzil** for longer-term review. Pick ranges by page, surah or juz. |
+| Teach a group | Give everyone the same passage or set a different range for each reciter. Select the person reading before you mark a word. |
+| Give precise feedback | Mark a whole word, a letter or a harakah. Record another occurrence when the same mistake happens again. |
+| Prepare the next lesson | Open **Reports** for a reciter and compare **Sessions**, **Mistakes** and **Performance**. Look under **Repeated Mistakes** for words to revisit. |
+| Practise on your own | Review your own recitations in **Mistakes** or jump to a page in **Quran Reader**. On a phone, find both under **More**. |
+
+<details>
+<summary>See the lesson planner and session history</summary>
+
+![Choose a Hifz range](docs/images/plan.png)
+
+![Review a completed lesson](docs/images/sessions.png)
+
+</details>
+
+## Run locally
+
+Use the [complete release ZIP](https://github.com/Hamz115/QuranTrack/releases/latest/download/QuranTrack-complete.zip) for the walkthrough. It includes the reader fonts and Quran data. A source-only checkout needs those assets separately.
+
+Install Node.js 22.12 or later and start Docker with Linux containers. Extract the ZIP, open a terminal in the extracted folder containing `package.json` and run these commands in order.
+
+```sh
+npm ci
+npm run local
+```
+
+Once startup finishes, open http://127.0.0.1:5173 in your browser. Local accounts are separate from hosted accounts and require no email confirmation.
+
+Keep ports 5173, 57421 and 57422 free. Do not expose or forward them. Use Ctrl+C to stop the frontend, then `npx supabase stop` from this directory to stop the containers and retain data. Start again with `npm run local`. Do not reset or discard Docker volumes if you need the records. Keep independent encrypted backups before upgrades.
+
+## Teach your first session
+
+In this example, a listener hears a reciter read all four ayahs of Surah 112. You’ll record a practice mistake on the first ayah and check it from both accounts.
+
+### 1. Create two accounts
+
+Open the same local app in two browser profiles so each person can stay signed in. Choose **Create account** in each profile. Enter a first and last name, an email address, a username and a password of at least eight characters. Confirm the password and select **CREATE ACCOUNT**.
+
+For a local demonstration, use `listener@example.com` with username `demo_listener` and `reciter@example.com` with username `demo_reciter`. These are example identities. If your installation requires email confirmation, use two addresses you can verify.
+
+The person who starts a session is its listener. You can also recite in sessions someone else starts. If the guided tour opens, choose **Skip tour** before continuing. Practice marks made inside the tour are temporary.
+
+### 2. Add the reciter
+
+In the listener’s profile, open **Contacts** and choose **Add Contact**. Enter the reciter’s registered email under **Reciter’s email** and select **Find account**. Check the name and email, then choose **Add contact**. The reciter should now appear in **Contacts**.
+
+### 3. Start a Hifz session
+
+1. Open **Sessions**, select **Listening** and choose **New Session**.
+2. Under **Choose your reciters**, check **Session Date**, select the reciter and choose **Next: Choose Portions**.
+3. Under **Build the recitation plan**, switch on **Hifz**. Leave **Sabqi** and **Manzil** off for this lesson.
+4. Select **By Surah**. Search for `112` and set both **From Surah** and **To Surah** to **112** (Al-Ikhlaas). Set **From ayah** to **1** and **To ayah** to **4**.
+5. Choose **Start Session**. Check the reciter’s name and look for Surah 112 on page 604.
+
+**Shortcut for next time.** Select the reciter in **Contacts** and choose **New Session** to open the plan directly. Choose **Back** if you need to change the date or selection.
+
+### 4. Mark one mistake
+
+As the listener, tap or click the first word of ayah 1. Only words inside the assigned range can be marked. The numbered ayah markers are excluded. Check that the popup shows `112:1` and `Word 1`, then select **Whole Word**. The popup closes and the word is highlighted.
+
+Open the same word again to check its count. Choose **Close** to leave it at one. If the reciter makes the same mistake again, choose **Mark again · +1**. For a more precise correction on an unmarked word, select an individual character under **Letters** or **Harakat**.
+
+### 5. End the session and review
+
+Wait for the mark to finish saving. In the session header, choose **End session**, then **Confirm end**. On a phone, open **Details** first. Look for **Ended** beside the session time. Your saved marks remain available. Choose **Resume session** if you need to mark another word.
+
+- **Listener** — Close **Details** if it’s open and use the back arrow to return to **Sessions**. Open **Contacts**, select the reciter and choose **View Report**. In **Mistakes**, look for **Al-Ikhlas** under **Mistakes by Surah**. That’s Surah 112, spelled Al-Ikhlaas in the picker.
+- **Reciter** — Open **Sessions** and select **Reciting** to find the lesson. Open **Mistakes** from the main navigation to review your own marks.
+
+## Release notes
+
+- **Self-hosted web release.** The complete ZIP bundles the 604 page fonts, 604 page data files, 114 surah files and the surah index. Use the complete archive when setting up a reader for the first time.
+- **Session history.** Switch between **Listening** and **Reciting**. Filter by person, date range or section to find an earlier lesson.
+- **Corrections.** **Mark again · +1** counts another occurrence. **Delete** removes every occurrence of that particular mistake across sessions once confirmed. Check the count before confirming.
+
+## Source checkout only
 
 This is a local development setup, not a hardened internet service. It uses Docker, not a hosted Supabase account. Install Node.js 22.12+ with npm and a current Docker Engine or Docker Desktop with Linux containers. Use a trusted machine and a local Docker context. The first launch needs internet access for packages and images.
 
@@ -30,10 +113,6 @@ From the project directory:
 ```sh
 npm ci && npm run local
 ```
-
-On older PowerShell, run the two commands on separate lines. The launcher checks the pack and SQL, starts local Postgres, Auth, REST and the API gateway, applies pending migrations, then serves the app at `http://127.0.0.1:5173`. Create a new email/password account. Local signups do not need an email inbox. Hosted accounts do not carry over. Local email delivery and OAuth are not configured.
-
-Keep ports 5173, 57421 and 57422 free. Do not expose or forward them. Use Ctrl+C to stop the frontend, then `npx supabase stop` from this directory to stop the containers and retain data. Start again with `npm run local`. Do not reset or discard Docker volumes if you need the records. Keep independent encrypted backups before upgrades.
 
 ## Bring your own hosted Supabase
 
