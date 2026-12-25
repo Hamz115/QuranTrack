@@ -1,8 +1,12 @@
 # QuranTrack
 
-QuranTrack is a self-hosted web app for teaching and practising Quran recitation. Choose a passage, follow along on the Mushaf page and mark the exact word, letter or harakah that needs another try. At the next lesson, open the reciter’s report to see which mistakes came up more than once.
+**[Open QuranTrack](https://qurantrack.hamzas.world/)** · [About the app](https://hamzas.world/apps/quran-track/) · [Run it on your own computer](#run-locally)
 
-[Run locally](#run-locally) · [Teach your first session](#teach-your-first-session) · [Release notes](#release-notes)
+QuranTrack helps teachers and students track Quran recitation. Choose a passage, follow along on the Mushaf page and mark the exact word, letter or harakah that needs another try. At the next lesson, open the reciter’s report to see which mistakes came up more than once.
+
+Use the [online app](https://qurantrack.hamzas.world/) without installing anything, or download the complete ZIP to run your own copy. Local accounts and lesson records stay separate from the online app.
+
+[Teach your first session](#teach-your-first-session) · [Release notes](#release-notes)
 
 ![A completed Al-Mulk lesson with a saved note and a marked word](docs/images/classroom.png)
 
