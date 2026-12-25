@@ -47,3 +47,7 @@ Success ends in `ROLLBACK`; the fixtures are temporary.
 Run `node scripts/check-source.mjs` after staging. It checks the Git index for unexpected public assets, binary files and common credential patterns. It is not a complete secret scan. Export only a reviewed snapshot into a new repository; do not publish preparation history or `dist/`. Vite copies everything under `public/` into the build, including any locally supplied reader files.
 
 A checkout without a reader pack can run `npm ci`, `npm test` and `npm run build` for code review. This does not produce a working reader. `npm run local` deliberately checks for the exact pack before starting Docker.
+
+## License
+
+QuranTrack’s original code and documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses. The separately supplied Quran reference pack (text, layout data and fonts) is not included or licensed under this grant.
