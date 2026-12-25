@@ -5,6 +5,7 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "assets": "node scripts/install-assets.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",

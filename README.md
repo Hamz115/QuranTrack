@@ -6,11 +6,21 @@ Keep a journal of Quran recitation sessions, assign memorisation and revision po
 
 This is a local development setup, not a hardened internet service. It uses Docker, not a hosted Supabase account. Install Node.js 22.12+ with npm and a current Docker Engine or Docker Desktop with Linux containers. Use a trusted machine and a local Docker context. The first launch needs internet access for packages and images.
 
-**Prerequisite:** supply a lawfully obtained, compatible reference pack. This repository does not distribute Quran text or fonts. Put the following files under `public/` without changing any text or glyphs:
+**Prerequisite:** obtain permission for a compatible reader pack and collect its [required notices](READER-NOTICES.md). The repository contains only checksums, not the reader pack. No public provider of the exact combined pack has been verified. From a clean checkout, choose one:
+
+```sh
+npm run assets -- /path/to/pack /path/to/notices.txt
+# Or download from a trusted, authorized HTTPS directory at installation time:
+npm run assets -- "$READER_BASE_URL" /path/to/notices.txt
+```
+
+The base directory must serve the following relative paths without redirects or credentials. This is a static directory, not a QUL page or a Quran API:
 
 - `fonts/qpc/QCF_P001.woff2` through `QCF_P604.woff2`
 - `quran-data/v1/pages/001.json` through `604.json`
 - `quran-data/v1/surahs/001.json` through `114.json` and `quran-data/v1/surahs.json`
+
+Optionally append a third argument pointing to an extracted QPC V2 WOFF2 directory. Fonts are then matched locally by content, not filename, and only the JSON files are fetched from the base. The installer rejects missing or changed files before moving them into `public/`, refuses existing packs, and copies the supplied notices unchanged to `public/reader-notices.txt` (linked from Settings). Review permission before hosting or sharing the build. Do not commit installed files.
 
 Run `node scripts/assets.mjs` to check the pack against the expected checksum. The checksum verifies compatibility, not redistribution rights. Do not commit these files or publish a build containing them without permission.
 

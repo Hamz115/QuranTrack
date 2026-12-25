@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-const root = fileURLToPath(new URL('../public/',import.meta.url));
+const root = process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] ? process.argv[2]+'/' : fileURLToPath(new URL('../public/',import.meta.url));
 import { existsSync } from "node:fs";
-if (!existsSync(root+"quran-data/v1/surahs.json") || !existsSync(root+"fonts/qpc/QCF_P001.woff2")) throw Error("Reader pack required. See README.md for the locally supplied data and fonts. No download is performed.");
+if (!existsSync(root+"quran-data/v1/surahs.json") || !existsSync(root+"fonts/qpc/QCF_P001.woff2")) throw Error("Reader pack required. Run npm run assets with an authorized source and notices. See README.md.");
+if (!readFileSync(root+'reader-notices.txt','utf8').trim()) throw Error('Missing reader notices');
 const hash = createHash('sha256');
 function read(path) {
   const data = readFileSync(root+path);

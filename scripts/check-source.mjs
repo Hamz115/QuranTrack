@@ -13,7 +13,7 @@ for(const entry of entries){
   const [mode,oid,stage]=meta.split(' ');
   if(!/^100(644|755)$/.test(mode)||stage!=='0'||!path) throw Error('Unexpected index entry');
   if(/^public\//.test(path)&&!/^public\/(manifest\.webmanifest|sw\.js|icons\/qurantrack-(192|512)\.png)$/.test(path)) throw Error(`Unexpected public asset: ${path}`);
-  if(path!=='.env.example' && /(^|\/)(\.env|dist\/|node_modules\/|\.temp\/|logs?\/|backups?\/)|\.(db|sqlite3?|pem|key|woff2?|ttf|svg|jpg|zip|log)$/i.test(path)) throw Error(`Private or unsupported file: ${path}`);
+  if(path!=='.env.example' && /(^|\/)(\.reader-stage-|.env|dist\/|node_modules\/|\.temp\/|logs?\/|backups?\/)|\.(db|sqlite3?|pem|key|woff2?|ttf|svg|jpg|zip|log)$/i.test(path)) throw Error(`Private or unsupported file: ${path}`);
   const data=git('cat-file','blob',oid);
   if(icons.has(createHash('sha256').update(data).digest('hex'))&&path.startsWith('public/icons/')) continue;
   if(data.includes(0)||/-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|sb_secret_[\w-]{12,}|eyJ[\w-]{12,}\.eyJ[\w-]{12,}\.|https?:\/\/[a-z0-9]{20}\.supabase\.co|AKIA[A-Z0-9]{16}/i.test(data.toString())) throw Error(`Review contents: ${path}`);

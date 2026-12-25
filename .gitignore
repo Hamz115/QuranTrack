@@ -6,3 +6,6 @@ dist/
 public/fonts/
 public/quran-data/
 *.tsbuildinfo
+
+.reader-stage-*/
+public/reader-notices.txt

@@ -536,6 +536,12 @@ export default function Settings() {
           Sign Out
         </button>
       </div>
+      <footer className="mt-6 text-sm text-center">
+        QPC V2 Font by King Fahd Glorious Quran Printing Complex
+        <br />
+        <a className="underline" href="https://qul.tarteel.ai/resources/font/qpc-v2-font?tab=licence" target="_blank" rel="noreferrer">Full licence</a>
+        {' · '}<a className="underline" href="/reader-notices.txt" target="_blank" rel="noreferrer">Reader notices</a>
+      </footer>
     </div>
   );
 }
