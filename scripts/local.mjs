@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'vite';
 const network='qurantrack-local-only';
@@ -8,6 +9,9 @@ function run(cmd,args,quiet=false) {
   return r.stdout;
 }
 const cli=(...args)=>run(process.execPath,['node_modules/supabase/dist/supabase.js',...args],true);
+if (process.env.QURANTRACK_ASSETS && !existsSync('public/fonts') && !existsSync('public/quran-data')) {
+  run(process.execPath,['scripts/install-assets.mjs']);
+}
 run(process.execPath,['scripts/check-install.mjs']);
 if (!run('docker',['network','ls','--format','{{.Name}}'],true).split(/\r?\n/).includes(network))
   run('docker',['network','create','--driver','bridge','--opt',`${option}=127.0.0.1`,network]);

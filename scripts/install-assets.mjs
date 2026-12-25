@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const project = fileURLToPath(new URL('../',import.meta.url));
 const dest = join(project,'public');
-const [source, notices, fontDir] = process.argv.slice(2);
-if (!source || !notices) throw Error('Usage: npm run assets -- <authorized HTTPS base or folder> <local notices.txt> [extracted WOFF2 folder]');
+const [source = process.env.QURANTRACK_ASSETS, notices, fontDir] = process.argv.slice(2);
+if (!source) throw Error('Usage: npm run assets -- <authorized HTTPS base or folder> [extra-credits.txt] [extracted WOFF2 folder]');
 const remote = /^[a-z]+:\/\//i.test(source) ? new URL(source) : null;
 if (remote) {
   if (remote.protocol !== 'https:' || remote.username || remote.password || remote.search || remote.hash) throw Error('Use a plain HTTPS directory without credentials or query parameters');
@@ -19,7 +19,9 @@ function local(path) {
   if (!s.isFile() || s.size>1048576) throw Error('Expected a regular file up to 1 MiB');
   return readFileSync(path);
 }
-const note=local(notices);
+const bundled=join(project,'READER-NOTICES.md');
+const adjacent=!remote && resolve(source,'reader-notices.txt');
+const note=local(notices || (adjacent && existsSync(adjacent) ? adjacent : bundled));
 if (!new TextDecoder('utf-8',{fatal:true}).decode(note).trim() || note.includes(0)) throw Error('Provide the original notices as UTF-8 text');
 const sha = buf=>createHash('sha256').update(buf).digest('hex');
 const fonts = new Map();
@@ -68,5 +70,5 @@ try {
     for (const p of moved.reverse()) renameSync(join(dest,p),join(stage,p));
     throw err;
   }
-  console.log('Reader installed with notices.');
+
 } finally { rmSync(stage,{recursive:true,force:true}); }

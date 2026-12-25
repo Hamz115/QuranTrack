@@ -6,13 +6,14 @@ Keep a journal of Quran recitation sessions, assign memorisation and revision po
 
 This is a local development setup, not a hardened internet service. It uses Docker, not a hosted Supabase account. Install Node.js 22.12+ with npm and a current Docker Engine or Docker Desktop with Linux containers. Use a trusted machine and a local Docker context. The first launch needs internet access for packages and images.
 
-**Prerequisite:** obtain permission for a compatible reader pack and collect its [required notices](READER-NOTICES.md). The repository contains only checksums, not the reader pack. No public provider of the exact combined pack has been verified. From a clean checkout, choose one:
+Point the launcher at a compatible local reader pack or an authorized HTTPS directory on first run. The launcher installs and verifies the files automatically. Subsequent launches use the local copy.
 
 ```sh
-npm run assets -- /path/to/pack /path/to/notices.txt
-# Or download from a trusted, authorized HTTPS directory at installation time:
-npm run assets -- "$READER_BASE_URL" /path/to/notices.txt
+npm ci
+QURANTRACK_ASSETS=/path/to/pack npm run local
 ```
+
+Alternatively, place the pack in `public/` or run `npm run assets -- /path/to/pack` before launching. In PowerShell set `$env:QURANTRACK_ASSETS` to the folder path before `npm run local`. The repository includes checksums but no public download endpoint for the combined pack.
 
 The base directory must serve the following relative paths without redirects or credentials. This is a static directory, not a QUL page or a Quran API:
 
@@ -20,7 +21,7 @@ The base directory must serve the following relative paths without redirects or 
 - `quran-data/v1/pages/001.json` through `604.json`
 - `quran-data/v1/surahs/001.json` through `114.json` and `quran-data/v1/surahs.json`
 
-Optionally append a third argument pointing to an extracted QPC V2 WOFF2 directory. Fonts are then matched locally by content, not filename, and only the JSON files are fetched from the base. The installer rejects missing or changed files before moving them into `public/`, refuses existing packs, and copies the supplied notices unchanged to `public/reader-notices.txt` (linked from Settings). Review permission before hosting or sharing the build. Do not commit installed files.
+`npm run assets -- <source> [extra-credits.txt] [woff2-directory]` also accepts separately extracted fonts, matched by content. The installer rejects changed files, never overwrites an existing pack and preserves local `reader-notices.txt` if present. Otherwise it uses [built-in credits](READER-NOTICES.md). Include any additional required credits for your source.
 
 Run `node scripts/assets.mjs` to check the pack against the expected checksum. The checksum verifies compatibility, not redistribution rights. Do not commit these files or publish a build containing them without permission.
 
