@@ -1,0 +1,112 @@
+.classroom-details[open]:not(:modal) {
+  z-index: 1000;
+}
+.qt-guide-ring, .qt-guide {
+  position: fixed;
+  box-sizing: border-box;
+  z-index: 2147483645;
+}
+.qt-guide-ring {
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 12px;
+  outline: 3px solid #ffcf6d;
+  box-shadow: 0 0 0 200vmax rgb(2 27 26 / 65%);
+}
+.qt-guide {
+  z-index: 2147483646;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #164339;
+  background: #fffdf6;
+  border-radius: 18px;
+  box-shadow: 0 10px 36px #04292345;
+  outline: 0;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+.qt-guide:not([data-ready]) { visibility: hidden; }
+.qt-guide header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 12px 18px;
+  background: radial-gradient(ellipse at top right,#057862,transparent 80%),#063837;
+  color: #ffe4a8;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.qt-guide progress {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 3px;
+  appearance: none;
+  background: #ffffff29;
+  border: none;
+}
+.qt-guide progress::-webkit-progress-bar { background: transparent; }
+.qt-guide progress::-webkit-progress-value { background: #ffcf6d; }
+.qt-guide progress::-moz-progress-bar { background: #ffcf6d; }
+.qt-guide h2 { font: 600 21px/1.15 Georgia, serif; margin: 14px 18px 6px; }
+.qt-guide p { margin: 0 18px; color: #38554d; }
+.qt-guide footer { display: flex; justify-content: end; gap: 6px; margin: 12px 12px 10px; }
+.qt-guide button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 12px;
+  background: #e4f1e8;
+  color: #064f40;
+  cursor: pointer;
+}
+.qt-guide button:first-child:not(.qt-guide-next) { margin-right: auto; background: transparent; color: #4c645d; padding-inline: 6px; }
+.qt-guide .qt-guide-next { color: white; background: #05614d; }
+.qt-guide button:hover { filter: brightness(.91); }
+.qt-guide button:focus-visible { outline: 3px solid #bc7e1d; outline-offset: 1px; }
+.qt-guide button:disabled { opacity: .6; }
+
+/* Overview lessons use a separate caption below the live content. */
+html:has([data-guide-overview]) { overflow: hidden; }
+[data-guide-overview] {
+  transform-origin: top center;
+  transform: scale(var(--guide-scale, 1));
+}
+.classroom-word-popup.mark-dialog[open][data-guide-overview="mistakes"] {
+  inset: var(--guide-top, 8px) auto auto var(--guide-left, 0);
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  box-shadow: 0 4px 24px #08231c40;
+}
+.qt-guide[data-overview] {
+  border: 1px solid #bdd2c6;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px #04292321;
+}
+.qt-guide[data-overview] header {
+  justify-content: end;
+  padding: 0 14px;
+  height: 36px;
+}
+.qt-guide[data-overview] header span:first-child { display: none; }
+.qt-guide[data-overview] h2 {
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  margin: 0;
+  font-size: 18px;
+  color: #fff9e8;
+}
+.qt-guide[data-overview] p { margin: 7px 14px 0; font-size: 13px; }
+.qt-guide[data-overview] footer { margin: 4px 9px 7px; }
+@media (max-height: 640px) {
+  .qt-guide header { padding: 8px 14px; }
+  .qt-guide h2 { font-size: 19px; margin: 10px 14px 4px; }
+  .qt-guide p { font-size: 13px; margin: 0 14px; }
+  .qt-guide footer { margin: 6px 10px 8px; }
+}
