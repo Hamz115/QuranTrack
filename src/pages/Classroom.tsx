@@ -620,8 +620,8 @@ export default function Classroom() {
     const { letters, harakat } = splitArabicWord(wordPopup?.word.text_uthmani || '');
     const letter = letters.findIndex(l => l.index === mark.char_index);
     if (letter >= 0) return `Letter ${letter + 1} · ${letters[letter].char}`;
-    const vowel = harakat.findIndex(h => h.index === mark.char_index);
-    return vowel >= 0 ? `Harakah ${vowel + 1} · ـ${harakat[vowel].display}` : `Character ${mark.char_index + 1}`;
+    const harakahIndex = harakat.findIndex(h => h.index === mark.char_index);
+    return harakahIndex >= 0 ? `Harakah ${harakahIndex + 1} · ـ${harakat[harakahIndex].display}` : `Character ${mark.char_index + 1}`;
   };
 
   const handleAddMistake = async (mistakeText: string, charIndex?: number) => {

@@ -1,6 +1,6 @@
 # QuranTrack
 
-QuranTrack is a self-hosted web app for teaching and practising Quran recitation. Choose a passage, follow along on the Mushaf page and mark the exact word, letter or vowel that needs another try. At the next lesson, open the reciter’s report to see which mistakes came up more than once.
+QuranTrack is a self-hosted web app for teaching and practising Quran recitation. Choose a passage, follow along on the Mushaf page and mark the exact word, letter or harakah that needs another try. At the next lesson, open the reciter’s report to see which mistakes came up more than once.
 
 [Run locally](#run-locally) · [Teach your first session](#teach-your-first-session) · [Release notes](#release-notes)
 
